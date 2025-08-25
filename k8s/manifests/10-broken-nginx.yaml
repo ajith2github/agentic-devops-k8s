@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: faulty-nginx
+  namespace: agentic-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: faulty-nginx
+  template:
+    metadata:
+      labels:
+        app: faulty-nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:does-not-exist          # ❌ incorrect tag
+        ports:
+        - containerPort: 80
